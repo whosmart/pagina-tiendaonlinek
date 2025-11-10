@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Región Central - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>Trajes de la Región Central</h1>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+<nav class="dashboard-nav">
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="region-pacifico.html">🌋 Pacífico</a></li>
+            <li><a href="region-norte.html">🏔️ Norte</a></li>
+            <li><a href="region-central.html" class="active">🌄 Centro</a></li>
+            <li><a href="region-caribe.html">🌊 Caribe</a></li>
+            <li><a href="ventas.html">Ventas</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <div class="region-hero central-hero">
+        <h2> Región Central de Nicaragua</h2>
+        <p>Trajes de la zona ganadera con influencia campesina y tradiciones agrícolas</p>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button class="action-btn" onclick="window.location.href='productos.html'" 
+                    style="background: linear-gradient(135deg, #06d6a0, #059669);">
+                📚 Ver Catálogo Completo
+            </button>
+        </div>
+    </div>
+</main>
+
+    <main class="dashboard-main">
+        <div class="region-hero central-hero">
+            <h2> Región Central de Nicaragua</h2>
+            <p>Trajes de la zona ganadera con influencia campesina y tradiciones agrícolas</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Mestiza de Chontales -->
+            <div class="product-card">
+                <div class="product-badge central">Central</div>
+                <div class="product-image">🤠</div>
+                <h3>Mestiza de Chontales</h3>
+                <p class="product-location">📍 Chontales</p>
+                <p class="product-description">Falda y blusa bordada con sombrero típico de la zona ganadera central, elegancia campesina.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Femenino</span>
+                    <span class="product-colors">Colores: Sobrios</span>
+                </div>
+                <p class="product-price" data-price-id="mestiza-chontales">C$ 7,000</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 9</span>
+                    <span class="product-size">Talla: M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('mestiza-chontales')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Danza de las Hiteras -->
+            <div class="product-card">
+                <div class="product-badge central">Central</div>
+                <div class="product-image">💃</div>
+                <h3>Danza de las Hiteras</h3>
+                <p class="product-location">📍 Chontales</p>
+                <p class="product-description">Falda con cintas y flores que simbolizan cosechas y fertilidad de la tierra central.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestimenta de Danza</span>
+                    <span class="product-colors">Colores: Festivos</span>
+                </div>
+                <p class="product-price" data-price-id="hiteras">C$ 8,200</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 7</span>
+                    <span class="product-size">Talla: S-M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('hiteras')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Traje de Vaquero Central -->
+            <div class="product-card">
+                <div class="product-badge central">Central</div>
+                <div class="product-image">🐂</div>
+                <h3>Traje de Vaquero Central</h3>
+                <p class="product-location">📍 Boaco, Chontales</p>
+                <p class="product-description">Traje tradicional de vaquero con chaparreras y sombrero, reflejo de la cultura ganadera.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje Masculino</span>
+                    <span class="product-colors">Colores: Marrones</span>
+                </div>
+                <p class="product-price" data-price-id="vaquero-central">C$ 6,500</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 11</span>
+                    <span class="product-size">Talla: L-XL</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('vaquero-central')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Campesina de Juigalpa -->
+            <div class="product-card">
+                <div class="product-badge central">Central</div>
+                <div class="product-image">👩‍🌾</div>
+                <h3>Campesina de Juigalpa</h3>
+                <p class="product-location">📍 Juigalpa</p>
+                <p class="product-description">Vestido sencillo y funcional para el trabajo del campo, con tejidos resistentes.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Femenino</span>
+                    <span class="product-colors">Colores: Naturales</span>
+                </div>
+                <p class="product-price" data-price-id="campesina-juigalpa">C$ 5,800</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 14</span>
+                    <span class="product-size">Talla: M-L</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('campesina-juigalpa')">👀 Ver</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function viewDetails(trajeId) {
+            alert('Viendo detalles del traje: ' + trajeId);
+        }
+    </script>
+</body>
+</html>

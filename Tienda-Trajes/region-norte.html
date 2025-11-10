@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Región Norte - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1> Trajes de la Región Norte</h1>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+<nav class="dashboard-nav">
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="region-pacifico.html"> Pacífico</a></li>
+            <li><a href="region-norte.html" class="active"> Norte</a></li>
+            <li><a href="region-central.html"> Centro</a></li>
+            <li><a href="region-caribe.html">Caribe</a></li>
+            <li><a href="ventas.html">Ventas</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <div class="region-hero">
+        <h2> Región Norte de Nicaragua</h2>
+        <p>Trajes indígenas con influencia de las montañas del norte</p>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button class="action-btn" onclick="window.location.href='productos.html'" 
+                    style="background: linear-gradient(135deg, #06d6a0, #059669);">
+                📚 Ver Catálogo Completo
+            </button>
+        </div>
+    </div>
+</main>
+
+    <main class="dashboard-main">
+        <div class="region-hero">
+            <h2>Región Norte de Nicaragua</h2>
+            <p>Trajes indígenas con influencia de las montañas del norte</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Indio de Matagalpa -->
+            <div class="product-card">
+                <div class="product-badge norte">Norte</div>
+                <div class="product-image">🌿</div>
+                <h3>Indio de Matagalpa</h3>
+                <p class="product-location">📍 Matagalpa</p>
+                <p class="product-description">Vestimenta indígena tradicional con fibras naturales, collares y plumas autóctonas.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje Masculino</span>
+                    <span class="product-colors">Colores: Tierra</span>
+                </div>
+                <p class="product-price" data-price-id="indio-matagalpa">C$ 7,500</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 6</span>
+                    <span class="product-size">Talla: M-L</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('indio-matagalpa')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Indita Norteña -->
+            <div class="product-card">
+                <div class="product-badge norte">Norte</div>
+                <div class="product-image">👩</div>
+                <h3>Indita Norteña</h3>
+                <p class="product-location">📍 Matagalpa/Jinotega</p>
+                <p class="product-description">Traje sencillo con rebozo y colores sobrios de las comunidades norteñas.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Femenino</span>
+                    <span class="product-colors">Colores: Sobrios</span>
+                </div>
+                <p class="product-price" data-price-id="indita-nortena">C$ 6,200</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 8</span>
+                    <span class="product-size">Talla: S-M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('indita-nortena')">👀 Ver</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function viewDetails(trajeId) {
+            alert('Viendo detalles del traje: ' + trajeId);
+        }
+    </script>
+</body>
+</html>

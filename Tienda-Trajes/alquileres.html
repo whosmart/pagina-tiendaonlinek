@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Alquileres - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>⏱️ Gestión de Alquileres</h1>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="productos.html">Catálogo</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="ventas.html">Ventas</a></li>
+                <li><a href="alquileres.html" class="active">Alquileres</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-number">15</div>
+                <div class="stat-label">Alquileres Activos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-number">C$ 45,820</div>
+                <div class="stat-label">Ingresos del Mes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">⚠️</div>
+                <div class="stat-number">3</div>
+                <div class="stat-label">Por Vencer</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📊</div>
+                <div class="stat-number">78%</div>
+                <div class="stat-label">Tasa de Ocupación</div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <h3>⏱️ Nuevo Alquiler</h3>
+            <form class="form-grid" id="alquilerForm">
+                <div class="form-group">
+                    <label for="clienteAlquiler">Cliente:</label>
+                    <select id="clienteAlquiler" required>
+                        <option value="">Seleccionar cliente</option>
+                        <option value="1">María González</option>
+                        <option value="2">Carlos Rodríguez</option>
+                        <option value="3">Ana Martínez</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trajeAlquiler">Traje para Alquilar:</label>
+                    <select id="trajeAlquiler" required onchange="actualizarPrecioAlquiler()">
+                        <option value="">Seleccionar traje</option>
+                        <option value="1" data-precio="2500">El Güegüense - C$ 2,500/día</option>
+                        <option value="2" data-precio="2800">La Gigantona - C$ 2,800/día</option>
+                        <option value="3" data-precio="1800">Indita del Pacífico - C$ 1,800/día</option>
+                        <option value="4" data-precio="1500">Vestido de Adelita - C$ 1,500/día</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="fechaInicio">Fecha de Inicio:</label>
+                    <input type="date" id="fechaInicio" required onchange="calcularDias()">
+                </div>
+                
+                <div class="form-group">
+                    <label for="fechaFin">Fecha de Devolución:</label>
+                    <input type="date" id="fechaFin" required onchange="calcularDias()">
+                </div>
+                
+                <div class="form-group">
+                    <label for="diasAlquiler">Días de Alquiler:</label>
+                    <input type="number" id="diasAlquiler" value="0" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label for="precioDia">Precio por Día:</label>
+                    <input type="text" id="precioDia" value="C$ 0" readonly class="precio-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="totalAlquiler">Total Alquiler:</label>
+                    <input type="text" id="totalAlquiler" value="C$ 0" readonly class="precio-input total">
+                </div>
+                
+                <div class="form-group">
+                    <label for="deposito">Depósito de Garantía:</label>
+                    <input type="text" id="deposito" value="C$ 5,000" readonly class="precio-input">
+                </div>
+                
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="observacionesAlquiler">Condiciones Especiales:</label>
+                    <textarea id="observacionesAlquiler" rows="3" placeholder="Condiciones del alquiler, notas importantes..."></textarea>
+                </div>
+                
+                <div class="form-group" style="grid-column: 1 / -1; text-align: right;">
+                    <button type="button" class="btn-logout" onclick="limpiarFormularioAlquiler()">Cancelar</button>
+                    <button type="submit" class="btn-submit">✅ Registrar Alquiler</button>
+                </div>
+            </form>
+        </div>
+        <div class="table-container">
+            <div class="table-header">
+                <h3>📋 Alquileres Activos</h3>
+                <div class="filtros">
+                    <select id="filtroEstado">
+                        <option value="">Todos los estados</option>
+                        <option value="activo">Activos</option>
+                        <option value="por_vencer">Por Vencer</option>
+                        <option value="vencido">Vencidos</option>
+                    </select>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Alquiler</th>
+                        <th>Cliente</th>
+                        <th>Traje</th>
+                        <th>Inicio</th>
+                        <th>Devolución</th>
+                        <th>Días Rest.</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#A00108</td>
+                        <td>Ana Martínez</td>
+                        <td>El Güegüense</td>
+                        <td>15/11/2024</td>
+                        <td>20/11/2024</td>
+                        <td>2</td>
+                        <td>C$ 12,500</td>
+                        <td><span class="status-process">Activo</span></td>
+                        <td>
+                            <button class="btn-view" onclick="verDetalleAlquiler('A00108')">👀</button>
+                            <button class="btn-edit" onclick="devolverAlquiler('A00108')">↩️</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#A00107</td>
+                        <td>Carlos Rodríguez</td>
+                        <td>La Gigantona</td>
+                        <td>10/11/2024</td>
+                        <td>18/11/2024</td>
+                        <td><strong style="color: var(--danger);">0</strong></td>
+                        <td>C$ 22,400</td>
+                        <td><span class="status-pending">Vencido</span></td>
+                        <td>
+                            <button class="btn-view" onclick="verDetalleAlquiler('A00107')">👀</button>
+                            <button class="btn-edit" onclick="devolverAlquiler('A00107')">↩️</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/alquileres.js"></script>
+<script src="js/currency.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

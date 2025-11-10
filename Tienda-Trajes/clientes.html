@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clientes - Trajes Folklóricos</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+<div class="logo-section">
+    <h1>🌿 Espino Negro - Gestión de Clientes</h1>
+</div>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="productos.html">Productos</a></li>
+                    <li><a href="clientes.html">Clientes</a></li>
+                    <li><a href="pedidos.html">Pedidos</a></li>
+                    <li><a href="alquileres.html">Alquileres</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Gestión de Clientes</h2>
+                <p>Administra la información de tus clientes</p>
+            </div>
+        </section>
+        <section class="form-section">
+            <div class="container">
+                <h3>Agregar Nuevo Cliente</h3>
+                <form class="client-form">
+                    <div class="form-group">
+                        <label for="nombre">Nombre:</label>
+                        <input type="text" id="nombre" placeholder="Juan Pérez">
+                    </div>
+                    <div class="form-group">
+                        <label for="direccion">Dirección:</label>
+                        <input type="text" id="direccion" placeholder="Calle Principal #123">
+                    </div>
+                    <div class="form-group">
+                        <label for="telefono">Teléfono:</label>
+                        <input type="tel" id="telefono" placeholder="555-1234">
+                    </div>
+                    <button type="submit" class="btn-submit">Guardar Cliente</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Lista de clientes -->
+        <section class="clients-list">
+            <div class="container">
+                <h3>Clientes Registrados</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Teléfono</th>
+                                <th>Dirección</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>001</td>
+                                <td>María González</td>
+                                <td>555-1001</td>
+                                <td>Av. Central 456</td>
+                                <td>
+                                    <button class="btn-edit">Editar</button>
+                                    <button class="btn-delete">Eliminar</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>002</td>
+                                <td>Carlos Rodríguez</td>
+                                <td>555-1002</td>
+                                <td>Calle Norte 789</td>
+                                <td>
+                                    <button class="btn-edit">Editar</button>
+                                    <button class="btn-delete">Eliminar</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Tienda de Trajes Folklóricos</p>
+    </footer>
+
+    <script src="js/auth.js"></script>
+<script src="js/currency.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

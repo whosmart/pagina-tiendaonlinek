@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Trajes - Espino Negro</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <!-- Header -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>🌿 Espino Negro - Trajes Folclóricos</h1>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navegación -->
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="productos.html" class="active">Catálogo</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="ventas.html">Ventas</a></li>
+                <li><a href="alquileres.html">Alquileres</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Contenido Principal -->
+    <main class="dashboard-main">
+        <!-- Hero Section Mejorada -->
+        <div class="catalog-hero">
+            <div class="hero-content">
+                <h2>🌿 Catálogo Espino Negro</h2>
+                <p>Trajes folclóricos nicaragüenses de auténtica tradición</p>
+                <div class="hero-stats">
+                    <div class="hero-stat">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Trajes Únicos</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">4</span>
+                        <span class="stat-label">Regiones</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-number">89</span>
+                        <span class="stat-label">En Stock</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Barra de Acciones Mejorada -->
+        <div class="catalog-actions">
+            <div class="actions-left">
+                <h3>🎭 Gestión de Trajes</h3>
+                <p>Administra el inventario de trajes tradicionales</p>
+            </div>
+            <div class="actions-right">
+                <button class="btn-primary" onclick="showAddProductForm()">
+                    <span class="btn-icon">➕</span>
+                    Nuevo Traje
+                </button>
+                <div class="filter-group">
+                    <select class="filter-select" onchange="filterByRegion(this.value)">
+                        <option value="todos">🌎 Todos los Trajes</option>
+                        <option value="pacífico">🌋 Región Pacífico</option>
+                        <option value="norte">🏔️ Región Norte</option>
+                        <option value="central">🌄 Región Central</option>
+                        <option value="caribe">🌊 Región Caribe</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Formulario para agregar producto -->
+        <div id="addProductForm" class="form-modal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>🆕 Agregar Nuevo Traje</h3>
+                    <button class="modal-close" onclick="hideAddProductForm()">&times;</button>
+                </div>
+                <form class="form-grid" onsubmit="addProduct(event)">
+                    <div class="form-group">
+                        <label for="productName">Nombre del Traje:</label>
+                        <input type="text" id="productName" placeholder="Ej: El Güegüense / Macho Ratón" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productRegion">Región:</label>
+                        <select id="productRegion" required>
+                            <option value="">Seleccionar región</option>
+                            <option value="pacífico">🌋 Pacífico</option>
+                            <option value="norte">🏔️ Norte</option>
+                            <option value="central">🌄 Región Central</option>
+                            <option value="caribe">🌊 Caribe</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productType">Tipo de Traje:</label>
+                        <select id="productType" required>
+                            <option value="">Seleccionar tipo</option>
+                            <option value="vestido">👗 Vestido Femenino</option>
+                            <option value="traje">👔 Traje Masculino</option>
+                            <option value="accesorio">🎭 Accesorio/Máscara</option>
+                            <option value="completo">👑 Traje Completo</option>
+                            <option value="danza">💃 Vestimenta de Danza</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productDescription">Descripción:</label>
+                        <textarea id="productDescription" rows="3" placeholder="Descripción del traje y su significado cultural..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="productSize">Talla:</label>
+                        <select id="productSize" required>
+                            <option value="">Seleccionar talla</option>
+                            <option value="Única">Única</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="productColor">Colores Principales:</label>
+                        <input type="text" id="productColor" placeholder="Ej: Rojo, dorado y blanco" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productPrice">Precio de Venta (Córdobas):</label>
+                        <input type="number" id="productPrice" placeholder="12500" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productStock">Stock Disponible:</label>
+                        <input type="number" id="productStock" placeholder="8" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="productLocation">Localidad/Origen:</label>
+                        <input type="text" id="productLocation" placeholder="Ej: Diriamba, Masaya, León..." required>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" onclick="hideAddProductForm()">Cancelar</button>
+                        <button type="submit" class="btn-primary">
+                            <span class="btn-icon">💾</span>
+                            Guardar Traje
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Catálogo de Trajes -->
+        <div class="catalog-container">
+            <!-- Región Pacífico -->
+            <div class="region-section" data-region="pacífico">
+                <div class="region-header">
+                    <div class="region-info">
+                        <h4>🌋 Región Pacífico</h4>
+                        <p>Trajes coloridos y festivos con influencia mestiza española</p>
+                    </div>
+                    <div class="region-stats">
+                        <span class="stat">5 trajes</span>
+                        <span class="stat">28 en stock</span>
+                    </div>
+                </div>
+                <div class="products-grid">
+                    <!-- El Güegüense -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-badge pacifico">Pacífico</div>
+                            <div class="product-actions">
+                                <button class="btn-icon" title="Editar">✏️</button>
+                                <button class="btn-icon" title="Eliminar">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="product-image">🎭</div>
+                        <h3 class="product-title">El Güegüense / Macho Ratón</h3>
+                        <p class="product-location">📍 Diriamba</p>
+                        <p class="product-description">Sátira mestiza con traje elegante y máscara española que representa la resistencia indígena.</p>
+                        <div class="product-details">
+                            <span class="detail-item">
+                                <span class="detail-label">Tipo:</span>
+                                <span class="detail-value">Traje Masculino</span>
+                            </span>
+                            <span class="detail-item">
+                                <span class="detail-label">Colores:</span>
+                                <span class="detail-value">Elegantes</span>
+                            </span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-amount">C$ 12,500</span>
+                            </div>
+                            <div class="product-meta">
+                                <span class="meta-item">
+                                    <span class="meta-icon">📦</span>
+                                    <span>8 disp.</span>
+                                </span>
+                                <span class="meta-item">
+                                    <span class="meta-icon">📏</span>
+                                    <span>Talla M</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- La Gigantona -->
+                    <div class="product-card">
+                        <div class="product-header">
+                            <div class="product-badge pacifico">Pacífico</div>
+                            <div class="product-actions">
+                                <button class="btn-icon" title="Editar">✏️</button>
+                                <button class="btn-icon" title="Eliminar">🗑️</button>
+                            </div>
+                        </div>
+                        <div class="product-image">👸</div>
+                        <h3 class="product-title">La Gigantona</h3>
+                        <p class="product-location">📍 León</p>
+                        <p class="product-description">Figura gigante con vestido brillante que representa a la mujer española colonial.</p>
+                        <div class="product-details">
+                            <span class="detail-item">
+                                <span class="detail-label">Tipo:</span>
+                                <span class="detail-value">Vestido Femenino</span>
+                            </span>
+                            <span class="detail-item">
+                                <span class="detail-label">Colores:</span>
+                                <span class="detail-value">Brillantes</span>
+                            </span>
+                        </div>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="price-amount">C$ 14,800</span>
+                            </div>
+                            <div class="product-meta">
+                                <span class="meta-item">
+                                    <span class="meta-icon">📦</span>
+                                    <span>3 disp.</span>
+                                </span>
+                                <span class="meta-item">
+                                    <span class="meta-icon">📏</span>
+                                    <span>Talla Única</span>
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Más productos del Pacífico... -->
+                </div>
+            </div>
+
+            <!-- Otras regiones con el mismo formato... -->
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/productos.js"></script>
+</body>
+</html>

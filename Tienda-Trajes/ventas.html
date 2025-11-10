@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Ventas - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+<div class="logo-section">
+    <h1>🌿 Espino Negro - Gestión de Ventas</h1>
+</div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+    <nav class="dashboard-nav">
+        <div class="nav-container">
+            <ul class="nav-menu">
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="productos.html">Catálogo</a></li>
+                <li><a href="clientes.html">Clientes</a></li>
+                <li><a href="ventas.html" class="active">Ventas</a></li>
+                <li><a href="alquileres.html">Alquileres</a></li>
+                <li><a href="pedidos.html">Pedidos</a></li>
+                <li><a href="inventario.html">Inventario</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="dashboard-main">
+        <!-- Estadísticas de Ventas -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-number">C$ 248,560</div>
+                <div class="stat-label">Ventas del Mes</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number">42</div>
+                <div class="stat-label">Ventas Realizadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">👗</div>
+                <div class="stat-number">67</div>
+                <div class="stat-label">Trajes Vendidos</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon">📈</div>
+                <div class="stat-number">+18%</div>
+                <div class="stat-label">Crecimiento</div>
+            </div>
+        </div>
+
+        <!-- Proceso de Venta -->
+        <div class="form-section">
+            <h3>🛒 Nueva Venta</h3>
+            <form class="form-grid" id="ventaForm">
+                <div class="form-group">
+                    <label for="clienteVenta">Cliente:</label>
+                    <select id="clienteVenta" required>
+                        <option value="">Seleccionar cliente</option>
+                        <option value="1">María González</option>
+                        <option value="2">Carlos Rodríguez</option>
+                        <option value="3">Ana Martínez</option>
+                        <option value="4">Nuevo Cliente...</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="trajeVenta">Traje:</label>
+                    <select id="trajeVenta" required onchange="actualizarPrecioVenta()">
+                        <option value="">Seleccionar traje</option>
+                        <option value="1" data-precio="10488">El Güegüense - C$ 10,488</option>
+                        <option value="2" data-precio="11776">La Gigantona - C$ 11,776</option>
+                        <option value="3" data-precio="7176">Indita del Pacífico - C$ 7,176</option>
+                        <option value="4" data-precio="5759">Vestido de Adelita - C$ 5,759</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="cantidadVenta">Cantidad:</label>
+                    <input type="number" id="cantidadVenta" value="1" min="1" required onchange="calcularTotalVenta()">
+                </div>
+                
+                <div class="form-group">
+                    <label for="precioUnitario">Precio Unitario:</label>
+                    <input type="text" id="precioUnitario" value="C$ 0" readonly class="precio-input">
+                </div>
+                
+                <div class="form-group">
+                    <label for="totalVenta">Total Venta:</label>
+                    <input type="text" id="totalVenta" value="C$ 0" readonly class="precio-input total">
+                </div>
+                
+                <div class="form-group">
+                    <label for="metodoPago">Método de Pago:</label>
+                    <select id="metodoPago" required>
+                        <option value="efectivo">💵 Efectivo</option>
+                        <option value="tarjeta">💳 Tarjeta</option>
+                        <option value="transferencia">🏦 Transferencia</option>
+                        <option value="credito">📝 Crédito</option>
+                    </select>
+                </div>
+                
+                <div class="form-group" style="grid-column: 1 / -1;">
+                    <label for="observacionesVenta">Observaciones:</label>
+                    <textarea id="observacionesVenta" rows="3" placeholder="Notas adicionales de la venta..."></textarea>
+                </div>
+                
+                <div class="form-group" style="grid-column: 1 / -1; text-align: right;">
+                    <button type="button" class="btn-logout" onclick="limpiarFormularioVenta()">Cancelar</button>
+                    <button type="submit" class="btn-submit">✅ Procesar Venta</button>
+                </div>
+            </form>
+        </div>
+
+        <!-- Historial de Ventas -->
+        <div class="table-container">
+            <div class="table-header">
+                <h3>📋 Historial de Ventas</h3>
+                <div class="filtros">
+                    <select id="filtroMes">
+                        <option value="">Todos los meses</option>
+                        <option value="11">Noviembre 2024</option>
+                        <option value="10">Octubre 2024</option>
+                    </select>
+                </div>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Venta</th>
+                        <th>Fecha</th>
+                        <th>Cliente</th>
+                        <th>Traje</th>
+                        <th>Cantidad</th>
+                        <th>Total</th>
+                        <th>Método Pago</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#V00125</td>
+                        <td>18/11/2024</td>
+                        <td>María González</td>
+                        <td>Vestido de China Poblana</td>
+                        <td>1</td>
+                        <td>C$ 9,016</td>
+                        <td>💳 Tarjeta</td>
+                        <td><span class="status-completed">Completada</span></td>
+                        <td>
+                            <button class="btn-view" onclick="verDetalleVenta('V00125')">👀</button>
+                            <button class="btn-edit">📄</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#V00124</td>
+                        <td>17/11/2024</td>
+                        <td>Carlos Rodríguez</td>
+                        <td>Traje de Charro Norteño</td>
+                        <td>2</td>
+                        <td>C$ 20,976</td>
+                        <td>💵 Efectivo</td>
+                        <td><span class="status-completed">Completada</span></td>
+                        <td>
+                            <button class="btn-view" onclick="verDetalleVenta('V00124')">👀</button>
+                            <button class="btn-edit">📄</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/ventas.js"></script>
+</body>
+</html>

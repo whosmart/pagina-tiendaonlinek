@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+<div class="logo-section">
+    <h1>🌿 Espino Negro - Sistema de Gestión</h1>
+</div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+<nav class="dashboard-nav">
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="dashboard.html" class="active">Dashboard</a></li>
+            <li><a href="productos.html">Gestión de Productos</a></li>
+            <li><a href="clientes.html">Gestión de Clientes</a></li>
+            <li><a href="ventas.html">Gestión de Ventas</a></li>
+            <li><a href="alquileres.html">Gestión de Alquileres</a></li>
+            <li><a href="inventario.html">Control de Inventario</a></li>
+        </ul>
+    </div>
+</nav>
+    <main class="dashboard-main">
+        <div class="stats-grid">
+            <div class="stat-card clientes">
+                <div class="stat-icon">👥</div>
+                <div class="stat-number">156</div>
+                <div class="stat-label">Clientes Registrados</div>
+            </div>
+            <div class="stat-card productos">
+                <div class="stat-icon">👗</div>
+                <div class="stat-number" id="total-trajes">89</div>
+                <div class="stat-label">Total de Trajes</div>
+            </div>
+            <div class="stat-card pedidos">
+                <div class="stat-icon">📦</div>
+                <div class="stat-number">23</div>
+                <div class="stat-label">Pedidos Activos</div>
+            </div>
+            <div class="stat-card alquileres">
+                <div class="stat-icon">⏱️</div>
+                <div class="stat-number">15</div>
+                <div class="stat-label">Alquileres Vigentes</div>
+            </div>
+        </div>
+        <div class="region-availability">
+            <h2>🏮 Disponibilidad de Trajes por Región</h2>
+            <p>Haz clic en cualquier región para ver los trajes disponibles</p>
+            
+            <div class="regions-grid">
+                <!-- Región Pacífico -->
+                <div class="region-card pacifico" onclick="viewRegion('pacífico')">
+                    <div class="region-icon">🌋</div>
+                    <h3>Región Pacífico</h3>
+                    <div class="availability-info">
+                        <div class="availability-stats">
+                            <span class="available">Disponibles: <strong>18</strong></span>
+                            <span class="occupied">Ocupados: <strong>5</strong></span>
+                        </div>
+                        <div class="availability-status available">
+                            ✅ Mayoría Disponible
+                        </div>
+                    </div>
+                    <button class="region-btn">Ver Trajes del Pacífico</button>
+                </div>
+
+                <!-- Región Norte -->
+                <div class="region-card norte" onclick="viewRegion('norte')">
+                    <div class="region-icon">🏔️</div>
+                    <h3>Región Norte</h3>
+                    <div class="availability-info">
+                        <div class="availability-stats">
+                            <span class="available">Disponibles: <strong>8</strong></span>
+                            <span class="occupied">Ocupados: <strong>2</strong></span>
+                        </div>
+                        <div class="availability-status available">
+                            ✅ Totalmente Disponible
+                        </div>
+                    </div>
+                    <button class="region-btn">Ver Trajes del Norte</button>
+                </div>
+
+                <!-- Región Central -->
+                <div class="region-card central" onclick="viewRegion('central')">
+                    <div class="region-icon">🌄</div>
+                    <h3>Región Central</h3>
+                    <div class="availability-info">
+                        <div class="availability-stats">
+                            <span class="available">Disponibles: <strong>12</strong></span>
+                            <span class="occupied">Ocupados: <strong>4</strong></span>
+                        </div>
+                        <div class="availability-status available">
+                            ✅ Buen Stock
+                        </div>
+                    </div>
+                    <button class="region-btn">Ver Trajes del Centro</button>
+                </div>
+
+                <!-- Región Caribe -->
+                <div class="region-card caribe" onclick="viewRegion('caribe')">
+                    <div class="region-icon">🌊</div>
+                    <h3>Región Caribe</h3>
+                    <div class="availability-info">
+                        <div class="availability-stats">
+                            <span class="available">Disponibles: <strong>6</strong></span>
+                            <span class="occupied">Ocupados: <strong>3</strong></span>
+                        </div>
+                        <div class="availability-status warning">
+                            ⚠️ Stock Limitado
+                        </div>
+                    </div>
+                    <button class="region-btn">Ver Trajes del Caribe</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <h3>Acciones Rápidas</h3>
+            <div class="action-buttons">
+                <a href="clientes.html" class="action-btn">➕ Nuevo Cliente</a>
+                <a href="ventas.html" class="action-btn">🛒 Nueva Venta</a>
+                <a href="alquileres.html" class="action-btn">⏱️ Nuevo Alquiler</a>
+                <a href="productos.html" class="action-btn">👗 Ver Catálogo Completo</a>
+            </div>
+        </div>
+        <div class="table-container">
+            <div class="table-header">
+                <h3>📋 Pedidos Recientes</h3>
+            </div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID Pedido</th>
+                        <th>Cliente</th>
+                        <th>Fecha</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>#00123</td>
+                        <td>María González</td>
+                        <td>15/11/2024</td>
+                        <td>$189.99</td>
+                        <td><span class="status-completed">Completado</span></td>
+                        <td>
+                            <button class="btn-view">Ver</button>
+                            <button class="btn-edit">Editar</button>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>#00122</td>
+                        <td>Carlos Rodríguez</td>
+                        <td>14/11/2024</td>
+                        <td>$245.50</td>
+                        <td><span class="status-process">En Proceso</span></td>
+                        <td>
+                            <button class="btn-view">Ver</button>
+                            <button class="btn-edit">Editar</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+<script src="js/currency.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

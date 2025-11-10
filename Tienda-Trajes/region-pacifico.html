@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Región Pacífico - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1> Trajes de la Región Pacífico</h1>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+ <nav class="dashboard-nav">
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="region-pacifico.html" class="active">🌋 Pacífico</a></li>
+            <li><a href="region-norte.html">🏔️ Norte</a></li>
+            <li><a href="region-central.html">🌄 Centro</a></li>
+            <li><a href="region-caribe.html">🌊 Caribe</a></li>
+            <li><a href="ventas.html">Ventas</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <div class="region-hero">
+        <h2>🌋 Región Pacífico de Nicaragua</h2>
+        <p>Trajes coloridos y festivos con influencia mestiza española</p>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button class="action-btn" onclick="window.location.href='productos.html'" 
+                    style="background: linear-gradient(135deg, #06d6a0, #059669);">
+                📚 Ver Catálogo Completo
+            </button>
+        </div>
+    </div>
+</main>
+    <main class="dashboard-main">
+        <div class="region-hero">
+            <h2>🌋 Región Pacífico de Nicaragua</h2>
+            <p>Trajes coloridos y festivos con influencia mestiza española</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- El Güegüense -->
+            <div class="product-card">
+                <div class="product-badge pacifico">Pacífico</div>
+                <div class="product-image">🎭</div>
+                <h3>El Güegüense / Macho Ratón</h3>
+                <p class="product-location">📍 Diriamba</p>
+                <p class="product-description">Sátira mestiza con traje elegante y máscara española que representa la resistencia indígena.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje Masculino</span>
+                    <span class="product-colors">Colores: Elegantes</span>
+                </div>
+                <p class="product-price" data-price-id="gueguense">C$ 12,500</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 8</span>
+                    <span class="product-size">Talla: M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('güegüense')">👀 Ver Detalles</button>
+                </div>
+            </div>
+
+            <!-- La Gigantona -->
+            <div class="product-card">
+                <div class="product-badge pacifico">Pacífico</div>
+                <div class="product-image">👸</div>
+                <h3>La Gigantona</h3>
+                <p class="product-location">📍 León</p>
+                <p class="product-description">Figura gigante con vestido brillante que representa a la mujer española colonial.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Femenino</span>
+                    <span class="product-colors">Colores: Brillantes</span>
+                </div>
+                <p class="product-price" data-price-id="gigantona">C$ 14,800</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 3</span>
+                    <span class="product-size">Talla: Única</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('gigantona')">👀 Ver Detalles</button>
+                </div>
+            </div>
+
+            <!-- Indita del Pacífico -->
+            <div class="product-card">
+                <div class="product-badge pacifico">Pacífico</div>
+                <div class="product-image">💃</div>
+                <h3>Indita del Pacífico</h3>
+                <p class="product-location">📍 Masaya/Granada</p>
+                <p class="product-description">Falda amplia y blusa bordada que reflejan el mestizaje tradicional nicaragüense.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Femenino</span>
+                    <span class="product-colors">Colores: Vivos</span>
+                </div>
+                <p class="product-price" data-price-id="indita-pacifico">C$ 8,500</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 12</span>
+                    <span class="product-size">Talla: S-M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('indita-pacifico')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Traje de la Vaquita -->
+            <div class="product-card">
+                <div class="product-badge pacifico">Pacífico</div>
+                <div class="product-image">🐄</div>
+                <h3>Traje de la Vaquita</h3>
+                <p class="product-location">📍 Masaya</p>
+                <p class="product-description">Traje festivo y colorido con máscara de vaca para celebraciones tradicionales.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje Completo</span>
+                    <span class="product-colors">Colores: Variados</span>
+                </div>
+                <p class="product-price" data-price-id="vaquita">C$ 7,200</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 5</span>
+                    <span class="product-size">Talla: Única</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('vaquita')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Vestido de Adelita -->
+            <div class="product-card">
+                <div class="product-badge pacifico">Pacífico</div>
+                <div class="product-image">⚔️</div>
+                <h3>Vestido de Adelita</h3>
+                <p class="product-location">📍 Masaya</p>
+                <p class="product-description">Vestido tradicional revolucionario con influencias históricas.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Femenino</span>
+                    <span class="product-colors">Colores: Tradicionales</span>
+                </div>
+                <p class="product-price" data-price-id="adelita">C$ 6,800</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 8</span>
+                    <span class="product-size">Talla: S-M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('adelita')">👀 Ver</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function viewDetails(trajeId) {
+            alert('Viendo detalles del traje: ' + trajeId);
+        }
+    </script>
+</body>
+</html>

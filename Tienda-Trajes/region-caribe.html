@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Región Caribe - Sistema Trajes</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="dashboard">
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="logo-section">
+                <h1>🌊 Trajes de la Región Caribe</h1>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-name" id="currentUserName">Usuario</div>
+                    <div class="user-role" id="currentUserRole">Rol</div>
+                </div>
+                <button class="btn-logout" onclick="logout()">Cerrar Sesión</button>
+            </div>
+        </div>
+    </header>
+
+<nav class="dashboard-nav">
+    <div class="nav-container">
+        <ul class="nav-menu">
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="region-pacifico.html">🌋 Pacífico</a></li>
+            <li><a href="region-norte.html">🏔️ Norte</a></li>
+            <li><a href="region-central.html">🌄 Centro</a></li>
+            <li><a href="region-caribe.html" class="active">🌊 Caribe</a></li>
+            <li><a href="ventas.html">Ventas</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main class="dashboard-main">
+    <div class="region-hero caribe-hero">
+        <h2>🌊 Región Caribe de Nicaragua</h2>
+        <p>Trajes coloridos con influencia africana, indígena y tradiciones caribeñas vibrantes</p>
+        <div style="text-align: center; margin-top: 1rem;">
+            <button class="action-btn" onclick="window.location.href='productos.html'" 
+                    style="background: linear-gradient(135deg, #06d6a0, #059669);">
+                📚 Ver Catálogo Completo
+            </button>
+        </div>
+    </div>
+    <!-- ... resto del contenido igual ... -->
+</main>
+
+    <main class="dashboard-main">
+        <div class="region-hero caribe-hero">
+            <h2> Región Caribe de Nicaragua</h2>
+            <p>Trajes coloridos con influencia africana, indígena y tradiciones caribeñas vibrantes</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Palo de Mayo -->
+            <div class="product-card">
+                <div class="product-badge caribe">Caribe</div>
+                <div class="product-image">💃🏿</div>
+                <h3>Palo de Mayo (Maypole)</h3>
+                <p class="product-location">📍 Bluefields</p>
+                <p class="product-description">Ropa muy colorida y tropical para danza afrocaribeña llena de energía, alegría y movimiento.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestimenta de Danza</span>
+                    <span class="product-colors">Colores: Vibrantes</span>
+                </div>
+                <p class="product-price" data-price-id="palo-mayo">C$ 9,800</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 7</span>
+                    <span class="product-size">Talla: S-L</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('palo-mayo')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Traje Garífuna -->
+            <div class="product-card">
+                <div class="product-badge caribe">Caribe</div>
+                <div class="product-image">👑</div>
+                <h3>Traje Garífuna / Creole</h3>
+                <p class="product-location">📍 Caribe Norte y Sur</p>
+                <p class="product-description">Vestimenta con influencia africana y estampados vivos que celebra la cultura afrodescendiente.</p>
+                <div class="product-details">
+                    <span class="product-type">Vestido Completo</span>
+                    <span class="product-colors">Colores: Estampados</span>
+                </div>
+                <p class="product-price" data-price-id="garifuna">C$ 11,200</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 5</span>
+                    <span class="product-size">Talla: M</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('garifuna')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Traje Miskitu -->
+            <div class="product-card">
+                <div class="product-badge caribe">Caribe</div>
+                <div class="product-image">🎯</div>
+                <h3>Traje Miskitu</h3>
+                <p class="product-location">📍 Caribe Norte</p>
+                <p class="product-description">Ropa con fibras naturales, plumas y collares tradicionales del pueblo Miskitu.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje Tradicional</span>
+                    <span class="product-colors">Colores: Naturales</span>
+                </div>
+                <p class="product-price" data-price-id="miskitu">C$ 9,200</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 6</span>
+                    <span class="product-size">Talla: Única</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('miskitu')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Traje Rama -->
+            <div class="product-card">
+                <div class="product-badge caribe">Caribe</div>
+                <div class="product-image">🌴</div>
+                <h3>Traje Rama</h3>
+                <p class="product-location">📍 Caribe Sur</p>
+                <p class="product-description">Traje indígena con semillas, telas sencillas y adornos naturales del pueblo Rama.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje Indígena</span>
+                    <span class="product-colors">Colores: Tierra</span>
+                </div>
+                <p class="product-price" data-price-id="rama">C$ 8,800</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 4</span>
+                    <span class="product-size">Talla: Única</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('rama')">👀 Ver</button>
+                </div>
+            </div>
+
+            <!-- Rey y Reina del Palo de Mayo -->
+            <div class="product-card">
+                <div class="product-badge caribe">Caribe</div>
+                <div class="product-image">👑💃</div>
+                <h3>Rey y Reina Palo de Mayo</h3>
+                <p class="product-location">📍 Bluefields</p>
+                <p class="product-description">Elegantes trajes para los reyes de la festividad, con coronas y atuendos especiales.</p>
+                <div class="product-details">
+                    <span class="product-type">Traje de Gala</span>
+                    <span class="product-colors">Colores: Reales</span>
+                </div>
+                <p class="product-price" data-price-id="rey-palo-mayo">C$ 13,200</p>
+                <div class="product-meta">
+                    <span class="product-stock">Disponible: 2</span>
+                    <span class="product-size">Talla: Personalizada</span>
+                </div>
+                <div class="product-actions">
+                    <button class="btn-edit">✏️ Editar</button>
+                    <button class="btn-view" onclick="viewDetails('rey-palo-mayo')">👀 Ver</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script>
+        function viewDetails(trajeId) {
+            alert('Viendo detalles del traje: ' + trajeId);
+        }
+    </script>
+</body>
+</html>
